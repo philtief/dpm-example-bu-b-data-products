@@ -1,0 +1,62 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: asset_valuations
+name: Asset valuations
+version: 1.0.0
+status: active
+type: aggregate
+domain: D1
+tenant: BU-B
+description:
+  purpose: Asset valuations for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for cost allocation and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_asset_valuations_owners
+  members:
+  - username: bu_b_d1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-asset-valuations'
+  url: https://chat.example/channels/bu_b-asset-valuations
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: views
+  version: 1.0.0
+  contractId: asset_valuations-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.asset_valuations.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.asset_valuations.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_asset_valuations
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

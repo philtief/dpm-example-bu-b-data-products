@@ -1,0 +1,65 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: risk_acceptance
+name: Risk acceptance
+version: 1.4.0
+status: active
+type: aggregate
+domain: B1
+tenant: BU-B
+description:
+  purpose: Risk acceptance for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for decision management and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_risk_acceptance_owners
+  members:
+  - username: bu_b_b1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-risk-acceptance'
+  url: https://chat.example/channels/bu_b-risk-acceptance
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: mcpServices
+  version: 1.4.0
+  contractId: risk_acceptance-data
+  customProperties:
+  - property: portKind
+    value: mcp_service
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.risk_acceptance.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.risk_acceptance.data
+    vendor: data-marketplace
+  - property: suffix
+    value: a1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?object={catalog.schema.object}
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_risk_acceptance
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

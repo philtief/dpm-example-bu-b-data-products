@@ -1,0 +1,121 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: policy_servicing_ledger-ledger
+version: 1.3.0
+status: active
+name: Policy ledger
+description:
+  usage: Approved agreement terms analysis within authorised PostgreSQL read roles.
+team:
+  name: bu_b_policy_owners
+servers:
+- server: prod
+  type: postgres
+  host: policy-pg.bu-b.example
+  port: 5432
+  database: policy_core
+  schema: servicing
+  environment: prod
+schema:
+- name: policy_ledger
+  properties:
+  - name: endorsement_id
+    logicalType: string
+    description: Unique policy endorsement identifier.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-POL-0005/v1
+      description: Policy endorsement identifier
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: endorsement_id must not be null.
+  - name: policy_id
+    logicalType: string
+    description: Insurance policy identifier.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-POL-0001/v1
+      description: Insurance policy identifier
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: policy_id must not be null.
+  - name: effective_date
+    logicalType: date
+    description: Effective date of the servicing change.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-POL-0006/v1
+      description: Servicing effective date
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: effective_date must not be null.
+  - name: servicing_type
+    logicalType: string
+    description: Endorsement, renewal or cancellation code.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-POL-0007/v1
+      description: Policy service action
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Published values must pass schema validation.
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required fields must not be null.
+  - id: conformity
+    dimension: conformity
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Values must conform to documented formats.
+  - id: consistency
+    dimension: consistency
+    type: library
+    metric: missingValues
+    mustBe: 0
+    description: Cross-field references must remain consistent.
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Published dataset must not be empty.
+  - id: timeliness
+    dimension: timeliness
+    type: library
+    metric: rowCount
+    mustBeGreaterOrEqualTo: 1
+    description: Daily refresh must publish current records within SLA.
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Primary identifiers must be unique.
+slaProperties:
+- property: freshness
+  value: 4
+  unit: hours

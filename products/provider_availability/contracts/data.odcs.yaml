@@ -1,0 +1,59 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: provider_availability-data
+version: 1.1.0
+status: active
+name: KPIs
+description:
+  usage: Approved internal use.
+team:
+  name: bu_b_provider_availability_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: provider_availability
+  environment: prod
+schema:
+- name: data
+  properties:
+  - name: notification_date
+    logicalType: date
+    description: Notification date.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+    semanticType: dimension
+    transformLogic: DATE(notification_timestamp)
+  - name: channel
+    logicalType: string
+    description: Channel.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+    semanticType: dimension
+    transformLogic: channel
+  - name: notification_count
+    logicalType: integer
+    description: Notification count.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+    semanticType: measure
+    transformLogic: COUNT(*)
+  quality:
+  - id: completeness
+    dimension: completeness
+    description: Required fields present.
+    type: library
+    metric: nullValues
+    mustBe: 0
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

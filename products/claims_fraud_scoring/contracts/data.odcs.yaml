@@ -1,0 +1,50 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: claims_fraud_scoring-data
+version: 1.4.0
+status: active
+name: Data
+description:
+  usage: Approved internal use.
+team:
+  name: bu_b_claims_fraud_scoring_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: claims_fraud_scoring
+  environment: prod
+schema:
+- name: data
+  properties:
+  - name: record_id
+    logicalType: string
+    description: Record id.
+    classification: internal
+    required: true
+  - name: reporting_date
+    logicalType: date
+    description: Reporting date.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+  - name: value
+    logicalType: number
+    description: Value.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+  quality:
+  - id: completeness
+    dimension: completeness
+    description: Required fields present.
+    type: library
+    metric: nullValues
+    mustBe: 0
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

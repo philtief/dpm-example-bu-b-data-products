@@ -1,0 +1,69 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: broker_performance
+name: Broker performance
+version: 1.2.0
+status: active
+type: aggregate
+domain: A2
+tenant: BU-B
+description:
+  purpose: Broker performance for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for broker performance and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_broker_performance_owners
+  members:
+  - username: bu_b_a2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-broker-performance'
+  url: https://chat.example/channels/bu_b-broker-performance
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: functions
+  version: 1.2.0
+  contractId: broker_performance-data
+  customProperties:
+  - property: portKind
+    value: function
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_restricted.broker_performance.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_restricted.broker_performance.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  inputContracts:
+  - id: partner_onboarding-data
+    version: 1.1.0
+inputPorts:
+- name: partner_onboarding
+  version: 1.1.0
+  contractId: partner_onboarding-data
+customProperties:
+- property: runAs
+  value: sp_broker_performance
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_risk_leads
+  vendor: data-marketplace

@@ -1,0 +1,72 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: policy_issuance_events
+name: Policy issue events
+version: 1.0.0
+status: active
+type: consumerAligned
+domain: B2
+tenant: BU-B
+description:
+  purpose: Policy issue events for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for contract lifecycle and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_policy_issuance_events_owners
+  members:
+  - username: bu_b_b2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-policy-issuance-events'
+  url: https://chat.example/channels/bu_b-policy-issuance-events
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: models
+  version: 1.0.0
+  contractId: policy_issuance_events-data
+  customProperties:
+  - property: portKind
+    value: model
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.policy_issuance_events.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.policy_issuance_events.data
+    vendor: data-marketplace
+  - property: suffix
+    value: a1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?object={catalog.schema.object}
+    vendor: data-marketplace
+  inputContracts:
+  - id: home_policy_portfolio-data
+    version: 1.2.0
+inputPorts:
+- name: home_policy_portfolio
+  version: 1.2.0
+  contractId: home_policy_portfolio-data
+customProperties:
+- property: runAs
+  value: sp_policy_issuance_events
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

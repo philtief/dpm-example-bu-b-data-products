@@ -1,0 +1,61 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: policy_servicing_ledger
+name: Policy service ledger
+version: 1.3.0
+status: active
+type: sourceAligned
+domain: B2
+tenant: BU-B
+description:
+  purpose: Endorsement, renewal and cancellation events read from BU B's PostgreSQL servicing database.
+    Listed for group discovery; access granted by BU B's PostgreSQL owners.
+  usage: Use for operational servicing turnaround analysis and portfolio retention checks.
+  limitations: Read replica snapshot refreshed hourly. Unity Catalog does not hold this data.
+team:
+  name: bu_b_policy_owners
+  members:
+  - username: bu_b_b2_stewards
+    role: steward
+  - username: bu_b_postgres_platform
+    role: platformOwner
+support:
+- channel: '#bu-b-postgres-policy'
+  url: https://chat.example/channels/bu-b-postgres-policy
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: ledger
+  name: Policy ledger
+  type: tables
+  version: 1.3.0
+  contractId: policy_servicing_ledger-ledger
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: postgres
+    vendor: data-marketplace
+  - property: location
+    value: policy_core.servicing.policy_ledger
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?product=policy_servicing_ledger&port=ledger&platform=postgres
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_policy_servicing_ledger
+  vendor: data-marketplace
+- property: browseGroups
+  value: []
+  vendor: data-marketplace

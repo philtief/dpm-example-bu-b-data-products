@@ -1,0 +1,62 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: reserving_diagnostics
+name: Reserving diagnostics
+version: 1.1.0
+status: proposed
+type: sourceAligned
+domain: D1
+tenant: BU-B
+description:
+  purpose: Reserving diagnostics for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for reserving and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_reserving_diagnostics_owners
+  members:
+  - username: bu_b_d1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-reserving-diagnostics'
+  url: https://chat.example/channels/bu_b-reserving-diagnostics
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: tables
+  version: 1.1.0
+  contractId: reserving_diagnostics-data
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.reserving_diagnostics.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.reserving_diagnostics.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_reserving_diagnostics
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

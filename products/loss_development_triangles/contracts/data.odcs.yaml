@@ -1,0 +1,53 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: loss_development_triangles-data
+version: 1.0.0
+status: active
+name: Data
+description:
+  usage: Approved internal use.
+team:
+  name: bu_b_loss_development_triangles_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: loss_development_triangles
+  environment: prod
+schema:
+- name: data
+  properties:
+  - name: file_path
+    logicalType: string
+    description: File path.
+    classification: confidential
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+  - name: content_type
+    logicalType: string
+    description: Content type.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+  - name: uploaded_at
+    logicalType: timestamp
+    description: Uploaded at.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-CLM-0012/v3
+  quality:
+  - id: completeness
+    dimension: completeness
+    description: Required fields present.
+    type: library
+    metric: nullValues
+    mustBe: 0
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

@@ -1,0 +1,90 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: loss_development_triangles
+name: Loss development triangles
+version: 1.0.0
+status: active
+type: sourceAligned
+domain: D1
+tenant: BU-B
+description:
+  purpose: Loss development triangles for consistent reporting and analysis across participating business
+    units.
+  usage: Use the contracted output ports for cost allocation and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_loss_development_triangles_owners
+  members:
+  - username: bu_b_d1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-loss-development-triangles'
+  url: https://chat.example/channels/bu_b-loss-development-triangles
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: files
+  version: 1.0.0
+  contractId: loss_development_triangles-data
+  customProperties:
+  - property: portKind
+    value: volume
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.loss_development_triangles.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.loss_development_triangles.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.1.0
+  contractId: loss_development_triangles-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.loss_development_triangles.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.loss_development_triangles.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_loss_development_triangles
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

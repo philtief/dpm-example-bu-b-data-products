@@ -1,0 +1,72 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: policy_endorsements
+name: Policy endorsements
+version: 1.1.0
+status: active
+type: consumerAligned
+domain: B2
+tenant: BU-B
+description:
+  purpose: Policy endorsements for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for agreement terms and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_policy_endorsements_owners
+  members:
+  - username: bu_b_b2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-policy-endorsements'
+  url: https://chat.example/channels/bu_b-policy-endorsements
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: models
+  version: 1.1.0
+  contractId: policy_endorsements-data
+  customProperties:
+  - property: portKind
+    value: model
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.policy_endorsements.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.policy_endorsements.data
+    vendor: data-marketplace
+  - property: suffix
+    value: a1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?object={catalog.schema.object}
+    vendor: data-marketplace
+  inputContracts:
+  - id: policy_transactions-data
+    version: 1.0.0
+inputPorts:
+- name: policy_transactions
+  version: 1.0.0
+  contractId: policy_transactions-data
+customProperties:
+- property: runAs
+  value: sp_policy_endorsements
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

@@ -1,0 +1,93 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: assistance_outcomes
+name: Assistance outcomes
+version: 1.4.0
+status: active
+type: consumerAligned
+domain: C1
+tenant: BU-B
+description:
+  purpose: Assistance outcomes for consistent reporting and analysis across participating business units.
+    Listed so the group knows it exists; access through the BU.
+  usage: Use the contracted output ports for claims notification and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_assistance_outcomes_owners
+  members:
+  - username: bu_b_c1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-assistance-outcomes'
+  url: https://chat.example/channels/bu_b-assistance-outcomes
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: models
+  version: 1.4.0
+  contractId: assistance_outcomes-data
+  customProperties:
+  - property: portKind
+    value: model
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_global.assistance_outcomes.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_global.assistance_outcomes.data
+    vendor: data-marketplace
+  - property: suffix
+    value: a1
+    vendor: data-marketplace
+  - property: requestMode
+    value: external
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  - property: requestUrl
+    value: https://access.example/request?object={catalog.schema.object}
+    vendor: data-marketplace
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.1.0
+  contractId: assistance_outcomes-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_global.assistance_outcomes.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_global.assistance_outcomes.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_assistance_outcomes
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

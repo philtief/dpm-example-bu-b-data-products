@@ -1,0 +1,77 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: claims_fraud_scoring
+name: Claims fraud scores
+version: 1.4.0
+status: active
+type: consumerAligned
+domain: D2
+tenant: BU-B
+description:
+  purpose: Claims fraud scores for consistent reporting and analysis across participating business units.
+    Listed so the group knows it exists; access through the BU.
+  usage: Use the contracted output ports for control testing and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_claims_fraud_scoring_owners
+  members:
+  - username: bu_b_d2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-claims-fraud-scoring'
+  url: https://chat.example/channels/bu_b-claims-fraud-scoring
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: shares
+  version: 1.4.0
+  contractId: claims_fraud_scoring-data
+  customProperties:
+  - property: portKind
+    value: share
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_global.claims_fraud_scoring.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_global.claims_fraud_scoring.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: disabled
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  - property: shareRegions
+    value:
+    - APAC
+    vendor: data-marketplace
+  - property: requestNote
+    value: Shares are set up by the global hub after approval of a cross-region request.
+    vendor: data-marketplace
+  inputContracts:
+  - id: motor_claims_notification-notifications
+    version: 1.4.0
+inputPorts:
+- name: motor_claims_notification
+  version: 1.4.0
+  contractId: motor_claims_notification-notifications
+customProperties:
+- property: runAs
+  value: sp_claims_fraud_scoring
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

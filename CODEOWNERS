@@ -1,0 +1,21 @@
+* @philtief
+/products/asset_valuations/ @philtief/bu_b_asset_valuations_owners @philtief/bu_b_d1_stewards
+/products/assistance_outcomes/ @philtief/bu_b_assistance_outcomes_owners @philtief/bu_b_c1_stewards
+/products/broker_performance/ @philtief/bu_b_a2_stewards @philtief/bu_b_broker_performance_owners
+/products/broker_portfolio/ @philtief/bu_b_a2_stewards @philtief/bu_b_broker_portfolio_owners
+/products/cancellation_reasons/ @philtief/bu_b_b2_stewards @philtief/bu_b_cancellation_reasons_owners
+/products/claims_fraud_scoring/ @philtief/bu_b_claims_fraud_scoring_owners @philtief/bu_b_d2_stewards
+/products/experience_studies/ @philtief/bu_b_d1_stewards @philtief/bu_b_experience_studies_owners
+/products/home_policy_portfolio/ @philtief/bu_b_b2_stewards @philtief/bu_b_home_policy_portfolio_owners
+/products/investment_positions/ @philtief/bu_b_d1_stewards @philtief/bu_b_investment_positions_owners
+/products/loss_development_triangles/ @philtief/bu_b_d1_stewards @philtief/bu_b_loss_development_triangles_owners
+/products/policy_endorsements/ @philtief/bu_b_b2_stewards @philtief/bu_b_policy_endorsements_owners
+/products/policy_issuance_events/ @philtief/bu_b_b2_stewards @philtief/bu_b_policy_issuance_events_owners
+/products/policy_servicing_ledger/ @philtief/bu_b_b2_stewards @philtief/bu_b_policy_owners
+/products/policyholder_history/ @philtief/bu_b_b2_stewards @philtief/bu_b_policyholder_history_owners
+/products/portfolio_performance/ @philtief/bu_b_d1_stewards @philtief/bu_b_portfolio_performance_owners
+/products/provider_availability/ @philtief/bu_b_c1_stewards @philtief/bu_b_provider_availability_owners
+/products/reserving_diagnostics/ @philtief/bu_b_d1_stewards @philtief/bu_b_reserving_diagnostics_owners
+/products/risk_acceptance/ @philtief/bu_b_b1_stewards @philtief/bu_b_risk_acceptance_owners
+/products/submission_quality/ @philtief/bu_b_b1_stewards @philtief/bu_b_submission_quality_owners
+/products/underwriting_decisions/ @philtief/bu_b_b1_stewards @philtief/bu_b_underwriting_decisions_owners

@@ -1,0 +1,96 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: policyholder_history
+name: Policyholder history
+version: 1.4.0
+status: proposed
+type: consumerAligned
+domain: B2
+tenant: BU-B
+description:
+  purpose: Policyholder history for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for agreement terms and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_policyholder_history_owners
+  members:
+  - username: bu_b_b2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-policyholder-history'
+  url: https://chat.example/channels/bu_b-policyholder-history
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: shares
+  version: 1.4.0
+  contractId: policyholder_history-data
+  customProperties:
+  - property: portKind
+    value: share
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.policyholder_history.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.policyholder_history.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: disabled
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  - property: shareRegions
+    value:
+    - APAC
+    vendor: data-marketplace
+  - property: requestNote
+    value: Shares are set up by the global hub after approval of a cross-region request.
+    vendor: data-marketplace
+- id: kpis
+  name: KPIs
+  type: metricViews
+  version: 1.1.0
+  contractId: policyholder_history-kpis
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.policyholder_history.kpis
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.policyholder_history.kpis
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_policyholder_history
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

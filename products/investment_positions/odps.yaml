@@ -1,0 +1,62 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: investment_positions
+name: Investment positions
+version: 1.4.0
+status: active
+type: aggregate
+domain: D1
+tenant: BU-B
+description:
+  purpose: Investment positions for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for financial reporting and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_investment_positions_owners
+  members:
+  - username: bu_b_d1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-investment-positions'
+  url: https://chat.example/channels/bu_b-investment-positions
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: functions
+  version: 1.4.0
+  contractId: investment_positions-data
+  customProperties:
+  - property: portKind
+    value: function
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_local.investment_positions.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_local.investment_positions.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_investment_positions
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_b_users
+  vendor: data-marketplace

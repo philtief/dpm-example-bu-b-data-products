@@ -1,0 +1,63 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: broker_portfolio
+name: Broker portfolio
+version: 1.4.0
+status: active
+type: aggregate
+domain: A2
+tenant: BU-B
+description:
+  purpose: Broker portfolio for consistent reporting and analysis across participating business units.
+    Listed so the group knows it exists; access through the BU.
+  usage: Use the contracted output ports for campaign performance and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_b_broker_portfolio_owners
+  members:
+  - username: bu_b_a2_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_b-broker-portfolio'
+  url: https://chat.example/channels/bu_b-broker-portfolio
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: views
+  version: 1.4.0
+  contractId: broker_portfolio-data
+  customProperties:
+  - property: portKind
+    value: view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_b_global.broker_portfolio.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_b_global.broker_portfolio.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_broker_portfolio
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace
