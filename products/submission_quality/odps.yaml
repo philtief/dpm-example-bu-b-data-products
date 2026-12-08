@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: submission_quality
+id: bu_b_submission_quality
 name: Submission quality
 version: 1.2.0
 status: active
@@ -29,7 +29,7 @@ outputPorts:
   name: Data
   type: views
   version: 1.2.0
-  contractId: submission_quality-data
+  contractId: bu_b_submission_quality-data
   customProperties:
   - property: portKind
     value: view

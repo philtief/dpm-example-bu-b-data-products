@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: loss_development_triangles
+id: bu_b_loss_development_triangles
 name: Loss development triangles
 version: 1.0.0
 status: active
@@ -30,7 +30,7 @@ outputPorts:
   name: Data
   type: files
   version: 1.0.0
-  contractId: loss_development_triangles-data
+  contractId: bu_b_loss_development_triangles-data
   customProperties:
   - property: portKind
     value: volume
@@ -57,7 +57,7 @@ outputPorts:
   name: KPIs
   type: metricViews
   version: 1.1.0
-  contractId: loss_development_triangles-kpis
+  contractId: bu_b_loss_development_triangles-kpis
   customProperties:
   - property: portKind
     value: metric_view

@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: loss_development_triangles-data
+id: bu_b_loss_development_triangles-data
 version: 1.0.0
 status: active
 name: Data

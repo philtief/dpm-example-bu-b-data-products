@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: asset_valuations-data
+id: bu_b_asset_valuations-data
 version: 1.0.0
 status: active
 name: Data

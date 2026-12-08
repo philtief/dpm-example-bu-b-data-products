@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: underwriting_decisions
+id: bu_b_underwriting_decisions
 name: Underwriting decisions
 version: 1.1.0
 status: active
@@ -30,7 +30,7 @@ outputPorts:
   name: Data
   type: functions
   version: 1.1.0
-  contractId: underwriting_decisions-data
+  contractId: bu_b_underwriting_decisions-data
   customProperties:
   - property: portKind
     value: function
@@ -54,12 +54,12 @@ outputPorts:
     value: false
     vendor: data-marketplace
   inputContracts:
-  - id: product_documents-data
+  - id: bu_a_product_documents-data
     version: 1.0.0
 inputPorts:
-- name: product_documents
+- name: bu_a_product_documents
   version: 1.0.0
-  contractId: product_documents-data
+  contractId: bu_a_product_documents-data
 customProperties:
 - property: runAs
   value: sp_underwriting_decisions

@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: broker_performance-data
+id: bu_b_broker_performance-data
 version: 1.2.0
 status: active
 name: Data

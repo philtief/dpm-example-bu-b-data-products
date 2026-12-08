@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: policy_endorsements
+id: bu_b_policy_endorsements
 name: Policy endorsements
 version: 1.1.0
 status: active
@@ -29,7 +29,7 @@ outputPorts:
   name: Data
   type: models
   version: 1.1.0
-  contractId: policy_endorsements-data
+  contractId: bu_b_policy_endorsements-data
   customProperties:
   - property: portKind
     value: model
